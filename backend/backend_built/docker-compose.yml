@@ -1,0 +1,16 @@
+services:
+  img-sharing-backend:
+    container_name: img-sharing-backend
+    restart: on-failure
+    build:
+      context: ..
+      dockerfile: backend_built/Dockerfile
+    ports:
+      - "${BACKEND_PORT:-8000}:${PORT:-8000}"
+    volumes:
+      - ../uploads:/app/uploads
+      - ../thumbnails:/app/thumbnails
+      - ../images.db:/app/images.db
+    environment:
+      - ALLOWED_ORIGINS=${ALLOWED_ORIGINS:-http://localhost:6222,http://127.0.0.1:6222}
+      - PORT=${PORT:-8000}

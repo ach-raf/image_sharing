@@ -1,0 +1,12 @@
+services:
+  img-sharing-frontend:
+    container_name: img-sharing-frontend
+    restart: on-failure
+    build:
+      context: ..
+      dockerfile: frontend_built/Dockerfile
+    ports:
+      - "${FRONTEND_PORT:-6222}:${PORT:-6222}"
+    environment:
+      - API_URL=${API_URL:-http://localhost:8000/api}
+      - PORT=${PORT:-6222}
